@@ -5,7 +5,7 @@ import uuid
 import os
 from PIL import Image
 from io import BytesIO
-from .. import crud, schemas, database, utils
+from .. import crud, schemas, database, utils, qr_link
 
 router = APIRouter()
 
@@ -15,11 +15,7 @@ async def get_box_qrcode(box_id: int, db: AsyncSession = Depends(database.get_db
     if db_box is None:
         raise HTTPException(status_code=404, detail="Box not found")
     
-    # URL structure: /api/hassio_ingress/{slug}/#/box/{slug}
-    # Note: Ingress path handling might require adjustment based on actual deployment
-    # For now, we generate a relative URL or a full URL if domain is known
-    # Using the box slug for the URL
-    qr_data = f"/hassio/ingress/whereisit/#/box/{db_box.slug}" 
+    qr_data = qr_link.build_box_link(db_box.slug)
     
     img_bytes = utils.generate_qr_code(qr_data)
     return Response(content=img_bytes, media_type="image/png")

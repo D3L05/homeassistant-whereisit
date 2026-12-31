@@ -1,5 +1,5 @@
 name: "WhereIsIt"
-version: "0.4.42"
+version: "0.4.43"
 slug: "whereisit"
 description: "Physical storage management for Home Assistant"
 url: "https://github.com/D3L05/homeassistant-whereisit"
@@ -12,8 +12,10 @@ init: false
 map:
   - config:rw
   - share:rw
-options: {}
-schema: {}
+options:
+  qr_link_base: "homeassistant://navigate"
+schema:
+  qr_link_base: str
 ingress: true
 ingress_port: 8000
 ingress_entry: /

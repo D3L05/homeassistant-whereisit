@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.43
+- QR codes now contain a link that a phone camera opens in the HA Companion App, straight to the box
+- Links to a box or unit open it directly instead of the home page
+- Add the `qr_link_base` option to change the start of the link
+- The in-app scanner reads both the old and the new labels
+- Fix startup crash on new builds: SQLAlchemy 2.1 no longer installs `greenlet` by default
+
 ## 0.4.42
 - Add name sorting controls for storage units, boxes, and items
 - Toggle each list between ascending (A–Z) and descending (Z–A) order

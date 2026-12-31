@@ -261,7 +261,7 @@ export class QrScannerDialog extends LitElement {
 
         try {
             let path = "";
-            if (decodedText.startsWith('http') || decodedText.startsWith('/')) {
+            if (decodedText.startsWith('http') || decodedText.startsWith('homeassistant://') || decodedText.startsWith('/')) {
                 // It's a URL or absolute path
                 let url;
                 try {

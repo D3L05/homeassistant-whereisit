@@ -14,6 +14,7 @@ import './views/categories-view.js';
 import './components/item-detail-dialog.js';
 import './views/settings-view.js';
 import './components/edit-item-dialog.js';
+import { listenForDeepLinks } from './utils/ha-deep-link.js';
 
 export class WhereIsItApp extends LitElement {
   static styles = css`
@@ -88,6 +89,8 @@ export class WhereIsItApp extends LitElement {
       { path: '/box/:id', component: 'box-view' },
       { path: '(.*)', component: 'home-view' },
     ]);
+
+    listenForDeepLinks((path) => Router.go(router.urlForPath(path)));
   }
 
   render() {
